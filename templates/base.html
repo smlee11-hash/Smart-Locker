@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light"><title>{% block title %}스마트 택배 보관함{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body data-page="{{ page }}" data-admin="{{ 'true' if is_admin else 'false' }}">
+<a class="skip-link" href="#main-content">본문으로 이동</a>
+<div class="dashboard-shell">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="스마트 보관함 메인"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 4 11 6v12l-11 6-11-6V10Z"/><path d="m5 10 11 6 11-6M16 16v12M10.5 7l11 6"/></svg></span><span><span class="brand-name">스마트 보관함</span><span class="brand-subtitle">지문 인증 택배 보관</span></span></a>
+    <nav class="header-badges" aria-label="메인 메뉴"><a class="nav-link" href="/">메인</a><a class="nav-link" href="/admin">관리자</a></nav>
+  </header>
+  <main id="main-content">
+    <section class="page-intro"><div class="intro-text"><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>SMART PACKAGE LOCKER</div><h1>{% block heading %}스마트 택배 보관함{% endblock %}</h1><p class="intro-copy">{% block intro %}등록된 지문으로 인증하고 물리 스위치로 닫힘 명령을 실행합니다.{% endblock %}</p></div><aside class="locker-badge locker-overview" id="locker-badge" role="status" aria-label="현재 보관함 상태"><span class="locker-badge-label"><span class="status-dot" aria-hidden="true"></span>현재 보관함 상태</span><strong id="locker-state">확인 중</strong></aside></section>
+    <div id="connection-notice" class="connection-notice" role="status" hidden></div>
+    {% block content %}{% endblock %}
+    <footer class="page-footer"><span id="last-update">장치 상태 조회 중</span><span><span id="mode-badge">장치 확인 중</span> · <span id="live-text">연결 중</span></span></footer>
+  </main>
+</div>
+<dialog id="action-notice" class="action-notice" aria-labelledby="action-notice-title" aria-describedby="action-notice-message">
+  <h2 id="action-notice-title">시작 전 확인이 필요합니다</h2>
+  <p id="action-notice-message"></p>
+  <form method="dialog"><button class="primary-button" autofocus>확인</button></form>
+</dialog>
+<noscript><p class="noscript-message">지문 작업 요청과 상태 확인에는 JavaScript가 필요합니다.</p></noscript>
+</body>
+</html>

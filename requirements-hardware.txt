@@ -1,0 +1,4 @@
+-r requirements-web.txt
+gpiozero==2.0.1
+pyserial==3.5
+adafruit-circuitpython-fingerprint==2.2.25

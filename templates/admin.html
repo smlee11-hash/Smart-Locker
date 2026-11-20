@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}스마트 보관함 · 관리자{% endblock %}
+{% block heading %}보관함 관리{% endblock %}
+{% block intro %}관리자 비밀번호를 확인한 뒤 보관함을 관리합니다.{% endblock %}
+{% block content %}
+{% if not is_admin %}
+<section class="panel login-panel"><h2>관리자 로그인</h2>{% if not admin_configured %}<p class="connection-notice">관리자 비밀번호가 아직 설정되지 않았습니다. Pi 터미널에서 app.py --set-admin-password를 실행해 주세요.</p>{% endif %}<form id="admin-login-form" method="post" action="/api/admin/login"><label for="admin-password">관리자 비밀번호</label><input id="admin-password" name="password" type="password" autocomplete="current-password" maxlength="128" required {% if not admin_configured %}disabled{% endif %}><button class="primary-button" type="submit" {% if not admin_configured %}disabled{% endif %}>로그인</button><p id="login-message" class="form-message" role="status"></p></form></section>
+{% else %}
+<section class="panel admin-actions"><h2>모터 수동 조작</h2><p class="phase-message" id="admin-message" role="status">장치 상태를 확인하고 있습니다.</p><div class="button-row"><button class="primary-button" id="manual-open-button">문 열기 · 0도</button><button class="plain-button" id="manual-close-button">문 닫기 · 90도</button></div><p class="hardware-note">관리자 비밀번호로 수동 조작합니다. 명령 완료가 실제 문 위치를 보장하지는 않습니다. 수동 조작으로 기존 이용자 기록을 해제하지 않습니다. 다른 등록·인증 작업 중에는 물리 스위치로 닫아 주세요.</p><p id="admin-job-message" class="form-message" role="status"></p></section>
+<section class="panel"><div class="section-heading"><h2>사용자·지문 삭제</h2><span id="user-count" class="record-count">조회 중</span></div><p class="phase-message">선택한 사용자 정보와 센서 지문을 함께 삭제합니다. 삭제 확인 후 같은 손가락을 다시 등록할 수 있습니다. 현재 보관 이용자와 확인 전 보류 등록은 삭제할 수 없습니다. 이전에 웹 정보만 삭제한 ID는 아래의 ‘남은 지문 삭제’를 눌러 정리하세요.</p><div class="table-scroll"><table><thead><tr><th>지문 ID</th><th>사용자</th><th>등록 상태</th><th>등록/삭제 시각 (KST)</th><th>관리</th></tr></thead><tbody id="users-body"><tr><td colspan="5">사용자를 불러오는 중입니다.</td></tr></tbody></table></div></section>
+{% endif %}
+{% endblock %}
